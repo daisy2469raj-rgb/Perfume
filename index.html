@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAYRIZZ PERFUMES — Luxury Fragrances</title>
+<meta name="description" content="AAYRIZZ PERFUMES — a luxury destination for rare fragrances and independent perfume houses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --bg:#050505;--panel:#0e0e0e;--panel-2:#151515;--line:rgba(212,175,55,.22);
+  --gold:#d4af37;--gold-2:#f3dc8a;--text:#f5f0e6;--muted:#a59d8d;
+  --danger:#e58a8a;--ok:#8fd19e;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --radius:16px;--shadow:0 30px 80px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.65;overflow-x:hidden;min-height:100vh}
+body.no-scroll{overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 12% 8%,rgba(212,175,55,.12),transparent 38%),radial-gradient(circle at 88% 82%,rgba(212,175,55,.08),transparent 42%),#050505}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+h1,h2,h3,h4,h5{font-family:var(--serif);font-weight:500;line-height:1.15}
+.eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.muted{color:var(--muted)}
+.container{width:min(1240px,92vw);margin-inline:auto}
+
+.announce{background:linear-gradient(90deg,#1a1405,#3a2c0a 50%,#1a1405);color:var(--gold-2);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 4vw;background:rgba(5,5,5,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:1.5rem;letter-spacing:.28em;font-weight:600;color:var(--gold-2);white-space:nowrap}
+.brand span{color:var(--text);font-weight:400}
+.brand .mark{font-size:.7em;letter-spacing:0;vertical-align:super;color:var(--gold);font-style:normal;margin-left:.15em}
+.nav{display:flex;gap:2.2rem;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase}
+.nav a{color:var(--muted);transition:color .25s}
+.nav a:hover{color:var(--gold-2)}
+.header-actions{display:flex;align-items:center;gap:.5rem}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--text);transition:all .25s}
+.icon-btn:hover,.icon-btn.active{border-color:var(--gold);color:var(--gold-2)}
+.icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+.count{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold);color:#000;font-size:.65rem;font-weight:600;display:grid;place-items:center}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:3rem;padding:5rem 4vw 4rem;min-height:calc(100vh - 110px);max-width:1400px;margin-inline:auto}
+.hero h1{font-size:clamp(2.6rem,5.4vw,5rem);margin:1rem 0 1.4rem}
+.hero h1 em{font-style:italic;color:var(--gold-2);font-weight:400}
+.lead{color:var(--muted);max-width:48ch;font-size:1.02rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin:2.2rem 0 2.6rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:2.2rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.hero-stats strong{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--gold-2);font-weight:500}
+.hero-stats span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero-stage{position:relative;height:min(620px,70vh);border:1px solid var(--line);border-radius:var(--radius);background:radial-gradient(circle at 50% 35%,rgba(212,175,55,.16),transparent 60%),linear-gradient(160deg,#0d0d0d,#050505);overflow:hidden;box-shadow:var(--shadow)}
+#stage{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
+#stage.dragging{cursor:grabbing}
+#stage canvas{display:block;width:100%!important;height:100%!important}
+.stage-hint{position:absolute;bottom:1rem;left:0;right:0;text-align:center;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.stage-glow{position:absolute;inset:auto 0 -20% 0;height:50%;background:radial-gradient(ellipse at center,rgba(212,175,55,.25),transparent 65%);pointer-events:none}
+.fallback-bottle{position:absolute;inset:0;display:none;place-items:center}
+.hero-stage.fallback .fallback-bottle{display:grid}
+.hero-stage.fallback #stage{display:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.9rem;border-radius:999px;font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;transition:all .3s;border:1px solid transparent;white-space:nowrap}
+.btn-gold{background:linear-gradient(135deg,#f3dc8a,#d4af37 55%,#9c7a22);color:#0a0a0a;box-shadow:0 10px 30px rgba(212,175,55,.25)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(212,175,55,.4);filter:brightness(1.06)}
+.btn-ghost{border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+.btn-sm{padding:.6rem 1.1rem;font-size:.66rem}
+.btn-danger{border-color:rgba(229,138,138,.4);color:var(--danger)}
+.btn-danger:hover{background:rgba(229,138,138,.12)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.section{padding:6rem 0}
+.section-head{text-align:center;margin-bottom:3rem}
+.section-head h2{font-size:clamp(2rem,4vw,3.2rem);margin-top:.6rem}
+.toolbar{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.4rem}
+.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.85rem 1.4rem;min-width:260px;font-size:.85rem;outline:none;transition:border-color .25s}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--gold)}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2.6rem}
+.pill{padding:.55rem 1.2rem;border-radius:999px;border:1px solid var(--line);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:all .25s}
+.pill:hover{color:var(--gold-2);border-color:var(--gold)}
+.pill.active{background:var(--gold);color:#0a0a0a;border-color:var(--gold);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.8rem}
+.card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .45s;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);border-color:rgba(212,175,55,.55);box-shadow:0 30px 70px rgba(0,0,0,.65)}
+.card-media{position:relative;height:300px;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(212,175,55,.14),transparent 62%),#0a0a0a}
+.card-media img,.pm-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.badge{position:absolute;top:1rem;left:1rem;z-index:3;padding:.35rem .8rem;border:1px solid var(--gold);border-radius:999px;background:rgba(0,0,0,.6);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2)}
+.wish-btn{position:absolute;top:.9rem;right:.9rem;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid var(--line);display:grid;place-items:center;color:var(--text);transition:all .25s}
+.wish-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5}
+.wish-btn.active{color:var(--gold);border-color:var(--gold)}
+.wish-btn.active svg{fill:var(--gold)}
+.card-body{padding:1.5rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-house{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.card-title{font-size:1.55rem}
+.title-btn{font:inherit;color:inherit;text-align:left}
+.card-notes{font-size:.82rem;color:var(--muted);min-height:2.6em}
+.card-meta{display:flex;gap:.5rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:.9rem;border-top:1px solid var(--line)}
+.price{font-family:var(--serif);font-size:1.5rem;color:var(--gold-2)}
+.card-seller{font-size:.72rem;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:3rem 1rem}
+
+.bottle-art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);animation:float 6s ease-in-out infinite}
+.card:hover .bottle-art{transform:translateY(-8px) rotateY(-18deg) rotateX(4deg)}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.bottle-cap{width:52px;height:42px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#6f5313,#f7e39a 45%,#7a5c16);box-shadow:0 0 22px rgba(212,175,55,.4)}
+.bottle-neck{width:24px;height:14px;background:linear-gradient(90deg,#4d390c,#e3c874,#4d390c)}
+.bottle-body{position:relative;width:128px;height:172px;border-radius:18px 18px 10px 10px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 38%),linear-gradient(165deg,var(--liquid),#040404 88%);box-shadow:inset 0 -18px 30px rgba(0,0,0,.55),0 28px 44px rgba(0,0,0,.65)}
+.bottle-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;padding:10px 6px;text-align:center;background:rgba(0,0,0,.78);border:1px solid var(--accent)}
+.bottle-label strong{display:block;font-family:var(--serif);font-size:13px;letter-spacing:.24em;color:var(--accent);font-weight:600}
+.bottle-label span{display:block;margin-top:4px;font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:#cfc6b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.sellers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.6rem}
+.seller-card{padding:2rem;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,var(--panel-2),var(--panel));transition:border-color .3s,transform .4s}
+.seller-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.seller-card h3{font-size:1.6rem;margin:.4rem 0 .2rem}
+.seller-card .loc{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.seller-links{display:flex;flex-direction:column;gap:.5rem;margin-top:1.4rem;font-size:.86rem}
+.seller-links a{color:var(--gold-2);border-bottom:1px solid transparent;width:fit-content;transition:border-color .25s}
+.seller-links a:hover{border-color:var(--gold-2)}
+.seller-count{margin-top:1.2rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+.story{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.story h2{font-size:clamp(2rem,4vw,3.2rem);margin:.6rem 0 1.4rem}
+.story p{color:var(--muted);margin-bottom:1rem}
+.pillars{display:grid;gap:1rem}
+.pillar{padding:1.6rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.pillar h4{font-size:1.35rem;color:var(--gold-2);margin-bottom:.3rem}
+.pillar p{font-size:.88rem;margin:0}
+
+.site-footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem;background:#030303}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.site-footer h4{font-size:1.1rem;color:var(--gold-2);margin-bottom:1rem;letter-spacing:.08em}
+.site-footer p,.site-footer li{font-size:.86rem;color:var(--muted)}
+.site-footer ul{list-style:none;display:grid;gap:.5rem}
+.site-footer a:hover{color:var(--gold-2)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:1.6rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.credit{color:var(--gold-2)}
+
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:1.2rem;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal.open{display:flex}
+.modal-card{position:relative;width:min(940px,100%);max-height:92vh;overflow:auto;background:linear-gradient(180deg,#141414,#0b0b0b);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:2.2rem}
+.modal-card.small{width:min(460px,100%)}
+.close{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:1.3rem;line-height:1;color:var(--muted);transition:all .25s;z-index:2}
+.close:hover{color:var(--gold-2);border-color:var(--gold)}
+
+.pm{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.4rem}
+.pm.checkout{grid-template-columns:1.25fr .75fr}
+.pm-media{position:relative;min-height:420px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(212,175,55,.16),transparent 62%),#0a0a0a}
+.pm-body h2{font-size:2.4rem;margin:.3rem 0 .6rem}
+.pm-price{font-family:var(--serif);font-size:2rem;color:var(--gold-2);margin-bottom:1rem}
+.pm-desc{color:var(--muted);margin-bottom:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.4rem}
+.chip{padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
+.pm-seller{padding:1rem 1.2rem;border:1px solid var(--line);border-radius:12px;background:rgba(212,175,55,.05);margin-bottom:1.4rem;font-size:.86rem}
+.pm-seller h5{font-family:var(--sans);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:.4rem}
+.pm-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:38px;height:42px;font-size:1.1rem;color:var(--gold-2)}
+.qty span{min-width:34px;text-align:center;font-size:.9rem}
+
+.drawer-overlay{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:95;width:min(430px,100vw);background:#0b0b0b;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{padding:1.4rem 1.6rem;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer-head h3{font-size:1.6rem}
+.drawer-body{flex:1;overflow:auto;padding:1.2rem 1.6rem;display:flex;flex-direction:column;gap:1rem}
+.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:1rem;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.cart-thumb{width:64px;height:80px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(160deg,var(--liquid),#050505)}
+.cart-info h4{font-size:1.1rem}
+.cart-info p{font-size:.75rem;color:var(--muted)}
+.cart-right{text-align:right;display:flex;flex-direction:column;gap:.4rem;align-items:flex-end}
+.cart-right strong{font-family:var(--serif);font-size:1.15rem;color:var(--gold-2)}
+.link-danger{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--danger)}
+.drawer-foot{padding:1.4rem 1.6rem;border-top:1px solid var(--line);display:grid;gap:1rem}
+.subtotal{display:flex;justify-content:space-between;align-items:baseline}
+.subtotal strong{font-family:var(--serif);font-size:1.7rem;color:var(--gold-2)}
+
+.form{display:grid;gap:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-row.three{grid-template-columns:repeat(3,1fr)}
+.form label{display:grid;gap:.4rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.form input,.form select,.form textarea{background:#0a0a0a;border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--text);outline:none;transition:border-color .25s;width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--gold)}
+.form input[type=color]{padding:.25rem;height:44px}
+.form .check{display:flex;align-items:center;gap:.6rem;align-self:end;height:44px}
+.form .check input{width:18px;height:18px;accent-color:var(--gold)}
+.form-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.fine{font-size:.72rem;color:var(--muted)}
+
+.modal.admin{padding:0;align-items:stretch}
+.admin-shell{display:flex;flex-direction:column;width:100%;height:100%;background:#080808}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 2rem;border-bottom:1px solid var(--line);background:#0c0c0c}
+.admin-head h3{font-size:1.7rem}
+.admin-actions{display:flex;gap:.6rem}
+.admin-tabs{display:flex;gap:.4rem;padding:0 2rem;border-bottom:1px solid var(--line);background:#0c0c0c;overflow-x:auto}
+.admin-tabs button{padding:1rem 1.2rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.admin-tabs button.active{color:var(--gold-2);border-color:var(--gold)}
+.admin-body{flex:1;overflow:auto;padding:2rem}
+.admin-panel{display:none;gap:2rem;grid-template-columns:minmax(320px,420px) 1fr;align-items:start}
+.admin-panel.active{display:grid}
+.admin-panel.single.active{grid-template-columns:1fr}
+.admin-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+.admin-card h4{font-size:1.4rem;margin-bottom:1rem;color:var(--gold-2)}
+.admin-list{display:grid;gap:.8rem}
+.admin-item{display:grid;grid-template-columns:56px 1fr auto;gap:1rem;align-items:center;padding:1rem;border:1px solid var(--line);border-radius:12px;background:#0c0c0c}
+.admin-thumb{width:56px;height:70px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(160deg,var(--liquid),#050505)}
+.admin-item h5{font-size:1.2rem}
+.admin-item p{font-size:.78rem;color:var(--muted)}
+.admin-item-actions{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-end;align-items:center;max-width:280px}
+.status{padding:.3rem .7rem;border-radius:999px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid}
+.status.ok{color:var(--ok);border-color:rgba(143,209,158,.4)}
+.status.out{color:var(--danger);border-color:rgba(229,138,138,.4)}
+.mini{padding:.4rem .7rem;border:1px solid var(--line);border-radius:8px;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text);transition:all .2s}
+.mini:hover{border-color:var(--gold);color:var(--gold-2)}
+.mini.danger{color:var(--danger)}
+.order-card{padding:1.2rem;border:1px solid var(--line);border-radius:12px;background:#0c0c0c;display:grid;gap:.6rem}
+.order-head{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+.order-head strong{font-family:var(--serif);font-size:1.25rem;color:var(--gold-2)}
+.order-items{font-size:.84rem;color:var(--muted)}
+.order-card select{background:#0a0a0a;border:1px solid var(--line);border-radius:8px;padding:.45rem .7rem;font-size:.78rem}
+
+#toasts{position:fixed;bottom:1.4rem;right:1.4rem;z-index:200;display:grid;gap:.6rem;max-width:min(360px,90vw)}
+.toast{padding:.9rem 1.2rem;border-radius:12px;background:#141414;border:1px solid var(--gold);font-size:.84rem;box-shadow:var(--shadow);animation:toastIn .35s ease both}
+.toast.error{border-color:var(--danger)}
+.toast.out{animation:toastOut .4s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(14px)}}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:3rem;min-height:auto}
+  .hero-stage{height:440px;order:-1}
+  .story,.pm,.pm.checkout,.footer-grid{grid-template-columns:1fr}
+  .admin-panel.active{grid-template-columns:1fr}
+  .nav{display:none}
+}
+@media (max-width:600px){
+  .brand{font-size:1.15rem;letter-spacing:.18em}
+  .form-row,.form-row.three{grid-template-columns:1fr}
+  .admin-body{padding:1.2rem}
+  .admin-head,.admin-tabs{padding-inline:1rem}
+  .admin-item{grid-template-columns:1fr}
+  .admin-item-actions{max-width:none;justify-content:flex-start}
+  .modal-card{padding:1.6rem 1.2rem}
+  .pm-media{min-height:300px}
+  .hero-stats{gap:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:2rem;text-align:center">AAYRIZZ PERFUMES needs JavaScript enabled to run.</p></noscript>
+
+<div class="announce">Luxury gift wrapping on every order • Direct contact with every fragrance house</div>
+
+<header class="site-header">
+  <a href="#top" class="brand">AAYRIZZ <span>PERFUMES</span><i class="mark" id="brandMark">™</i></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#collection">Collection</a>
+    <a href="#sellers">Sellers</a>
+    <a href="#story">The House</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn" id="wishlistBtn" type="button" aria-label="Wishlist" title="Wishlist">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.4 1 4.6 2.6h2c1.2-1.6 2.6-2.6 4.6-2.6 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+      <span class="count" id="wishlistCount" hidden>0</span>
+    </button>
+    <button class="icon-btn" id="cartBtn" type="button" aria-label="Shopping bag" title="Shopping bag">
+      <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="count" id="cartCount" hidden>0</span>
+    </button>
+    <button class="icon-btn" id="adminBtn" type="button" aria-label="Admin" title="Admin">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow">Maison de Parfum</p>
+    <h1>Scents that <em>linger</em> long after you leave.</h1>
+    <p class="lead">AAYRIZZ PERFUMES gathers rare compositions from independent fragrance houses in one luxurious destination — each bottle chosen for the story it tells on skin.</p>
+    <div class="hero-cta">
+      <a href="#collection" class="btn btn-gold">Explore the collection</a>
+      <button class="btn btn-ghost" id="finderBtn" type="button">Find your scent</button>
+    </div>
+    <div class="hero-stats">
+      <div><strong id="statProducts">0</strong><span>Fragrances</span></div>
+      <div><strong id="statSellers">0</strong><span>Houses</span></div>
+      <div><strong>Signature</strong><span>Luxury packaging</span></div>
+    </div>
+  </div>
+  <div class="hero-stage" id="heroStage">
+    <div id="stage" role="img" aria-label="Interactive 3D perfume bottle. Drag to rotate."></div>
+    <div class="fallback-bottle" id="fallbackBottle"></div>
+    <div class="stage-glow"></div>
+    <p class="stage-hint">Drag to rotate • Move to tilt</p>
+  </div>
+</section>
+
+<section class="section" id="collection">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">The Collection</p>
+      <h2>Find your signature</h2>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search by name, note or house" aria-label="Search fragrances">
+      <select id="sortSelect" aria-label="Sort">
+        <option value="featured">Featured first</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </div>
+    <div class="pills" id="categoryPills"></div>
+    <div class="grid" id="productGrid"></div>
+    <p class="empty" id="emptyState" hidden></p>
+  </div>
+</section>
+
+<section class="section" id="sellers">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">The Houses</p>
+      <h2>Meet the sellers</h2>
+    </div>
+    <div class="sellers-grid" id="sellerGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="story">
+  <div class="container story">
+    <div>
+      <p class="eyebrow">The House</p>
+      <h2>Crafted for presence, bottled for memory.</h2>
+      <p>AAYRIZZ PERFUMES was created with a single belief: a fragrance should feel like an occasion. Every composition in our collection is selected for depth, longevity and the quiet confidence it leaves behind.</p>
+      <p>Whether you are discovering your first signature or adding to a growing wardrobe of scents, our houses are always one message away.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><h4>Rare compositions</h4><p>Small-batch fragrances with character — never mass, never ordinary.</p></div>
+      <div class="pillar"><h4>Direct connection</h4><p>Speak to the house behind every bottle by email or Instagram.</p></div>
+      <div class="pillar"><h4>Luxury presentation</h4><p>Every order arrives wrapped and ready to gift.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="brand">AAYRIZZ <span>PERFUMES</span></a>
+        <p style="margin-top:1rem;max-width:38ch">A luxury destination for rare fragrances and independent perfume houses.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#sellers">Sellers</a></li>
+          <li><a href="#story">The House</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul id="footerContact"></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> AAYRIZZ PERFUMES. All rights reserved.</span>
+      <span class="credit">Designed &amp; developed by <span id="creditName"></span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Product details -->
+<div class="modal" id="productModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Product details">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <div class="pm">
+      <div class="pm-media" id="pmMedia"></div>
+      <div class="pm-body" id="pmBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Shopping bag -->
+<div class="drawer-overlay" id="cartOverlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping bag">
+  <div class="drawer-head">
+    <h3>Your bag</h3>
+    <button class="close" id="cartClose" type="button" aria-label="Close" style="position:static">×</button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="subtotal"><span class="muted">Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+    <p class="fine">Shipping and taxes are confirmed at checkout.</p>
+    <button class="btn btn-gold" id="checkoutBtn" type="button">Proceed to checkout</button>
+  </div>
+</aside>
+
+<!-- Checkout -->
+<div class="modal" id="checkoutModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Checkout">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <p class="eyebrow">Checkout</p>
+    <h3 style="font-size:2rem;margin:.4rem 0 1.4rem">Delivery details</h3>
+    <div class="pm checkout">
+      <form class="form" id="checkoutForm">
+        <label>Full name *<input name="name" required maxlength="80" autocomplete="name"></label>
+        <div class="form-row">
+          <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+          <label>Phone *<input name="phone" type="tel" required placeholder="10-digit mobile" autocomplete="tel"></label>
+        </div>
+        <label>Address *<textarea name="address" rows="2" required maxlength="300" autocomplete="street-address"></textarea></label>
+        <div class="form-row">
+          <label>City *<input name="city" required maxlength="60" autocomplete="address-level2"></label>
+          <label>PIN code *<input name="pincode" required inputmode="numeric" maxlength="6" autocomplete="postal-code"></label>
+        </div>
+        <label>Payment method
+          <select name="payment">
+            <option value="Cash on delivery">Cash on delivery</option>
+            <option value="UPI (demo)">UPI (demo — no charge)</option>
+          </select>
+        </label>
+        <p class="fine">Demo checkout: no payment is charged and no data leaves this browser.</p>
+        <button class="btn btn-gold" type="submit">Place order</button>
+      </form>
+      <div>
+        <div class="admin-card"><h4>Order summary</h4><div id="checkoutSummary"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Order confirmation -->
+<div class="modal" id="confirmModal" aria-hidden="true">
+  <div class="modal-card small" style="text-align:center">
+    <p class="eyebrow">Thank you</p>
+    <h3 style="font-size:2.2rem;margin:.6rem 0 1rem">Your order is placed</h3>
+    <p class="muted" id="confirmText"></p>
+    <button class="btn btn-gold" data-close type="button" style="margin-top:1.6rem">Continue shopping</button>
+  </div>
+</div>
+
+<!-- Scent finder -->
+<div class="modal" id="finderModal" aria-hidden="true">
+  <div class="modal-card small">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <p class="eyebrow">Scent finder</p>
+    <h3 style="font-size:1.9rem;margin:.5rem 0 .4rem">How do you want to feel?</h3>
+    <p class="muted" style="margin-bottom:1.4rem">Choose a mood and we will show you the fragrances that match.</p>
+    <div class="form" id="finderOptions">
+      <button class="btn btn-ghost" type="button" data-cat="Woody">Bold &amp; magnetic</button>
+      <button class="btn btn-ghost" type="button" data-cat="Floral">Soft &amp; romantic</button>
+      <button class="btn btn-ghost" type="button" data-cat="Oriental">Warm &amp; sensual</button>
+      <button class="btn btn-ghost" type="button" data-cat="Fresh">Clean &amp; bright</button>
+      <button class="btn btn-ghost" type="button" data-cat="Gourmand">Sweet &amp; indulgent</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin login -->
+<div class="modal" id="adminLoginModal" aria-hidden="true">
+  <div class="modal-card small">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <p class="eyebrow">Admin</p>
+    <h3 id="adminLoginTitle" style="font-size:1.9rem;margin:.5rem 0 .4rem">Admin sign in</h3>
+    <p class="muted" id="adminLoginHint" style="margin-bottom:1.2rem"></p>
+    <form class="form" id="adminLoginForm">
+      <label>Password <input type="password" id="adminPassword" required minlength="6" autocomplete="current-password"></label>
+      <label id="adminConfirmWrap">Confirm password <input type="password" id="adminConfirm" minlength="6" autocomplete="new-password"></label>
+      <button class="btn btn-gold" type="submit" id="adminLoginSubmit">Sign in</button>
+    </form>
+    <p class="fine" style="margin-top:1.2rem">Prototype notice: this preview stores everything in your browser, so the admin gate is not real security. A live store needs a server-side admin account.</p>
+    <button class="link-danger" id="adminReset" type="button" style="margin-top:.8rem">Forgot password? Reset the demo</button>
+  </div>
+</div>
+
+<!-- Admin console -->
+<div class="modal admin" id="adminModal" aria-hidden="true">
+  <div class="admin-shell">
+    <div class="admin-head">
+      <div><p class="eyebrow">AAYRIZZ PERFUMES</p><h3>Admin console</h3></div>
+      <div class="admin-actions">
+        <button class="btn btn-ghost btn-sm" id="adminLogout" type="button">Sign out</button>
+        <button class="btn btn-ghost btn-sm" data-close type="button">Close</button>
+      </div>
+    </div>
+    <div class="admin-tabs" id="adminTabs">
+      <button data-tab="products" class="active" type="button">Products</button>
+      <button data-tab="sellers" type="button">Sellers</button>
+      <button data-tab="orders" type="button">Orders</button>
+      <button data-tab="settings" type="button">Settings</button>
+    </div>
+    <div class="admin-body">
+
+      <section class="admin-panel active" data-panel="products">
+        <div class="admin-card">
+          <h4 id="productFormTitle">Add a perfume</h4>
+          <form class="form" id="productForm">
+            <input type="hidden" name="id">
+            <div class="form-row">
+              <label>Name *<input name="name" required maxlength="80" placeholder="Noir Élan"></label>
+              <label>House / brand *<input name="brand" required maxlength="60" placeholder="AAYRIZZ"></label>
+            </div>
+            <div class="form-row three">
+              <label>Price (₹) *<input name="price" type="number" min="0" step="1" required></label>
+              <label>Stock *<input name="stock" type="number" min="0" step="1" required></label>
+              <label>Size *<input name="size" required maxlength="20" placeholder="100 ml"></label>
+            </div>
+            <div class="form-row">
+              <label>Concentration<input name="concentration" maxlength="40" placeholder="Eau de Parfum"></label>
+              <label>Category<select name="category" id="productCategory"></select></label>
+            </div>
+            <label>Fragrance notes<input name="notes" maxlength="160" placeholder="Bergamot, Black Oud, Amber"></label>
+            <label>Description<textarea name="description" rows="3" maxlength="600"></textarea></label>
+            <div class="form-row">
+              <label>Seller<select name="sellerId" id="productSeller"></select></label>
+              <label>Image URL (optional)<input name="image" type="url" placeholder="https://..."></label>
+            </div>
+            <div class="form-row three">
+              <label>Bottle colour<input name="color" type="color" value="#3b2a12"></label>
+              <label>Label colour<input name="accent" type="color" value="#d4af37"></label>
+              <label class="check"><input name="featured" type="checkbox"> Featured</label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-gold" type="submit">Save perfume</button>
+              <button class="btn btn-ghost" type="button" id="productFormReset">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div>
+          <div class="admin-card" style="margin-bottom:1rem">
+            <h4>Catalogue</h4>
+            <p class="fine">Perfumes with zero stock are automatically hidden from customers but kept here so you can restock them.</p>
+          </div>
+          <div class="admin-list" id="adminProductList"></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" data-panel="sellers">
+        <div class="admin-card">
+          <h4 id="sellerFormTitle">Add a seller</h4>
+          <form class="form" id="sellerForm">
+            <input type="hidden" name="id">
+            <label>Name *<input name="name" required maxlength="80"></label>
+            <label>Email *<input name="email" type="email" required maxlength="120"></label>
+            <label>Instagram username<input name="instagram" maxlength="30" placeholder="aayrizz.perfumes"></label>
+            <label>Location<input name="location" maxlength="60" placeholder="Mumbai, India"></label>
+            <div class="form-actions">
+              <button class="btn btn-gold" type="submit">Save seller</button>
+              <button class="btn btn-ghost" type="button" id="sellerFormReset">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div class="admin-list" id="adminSellerList"></div>
+      </section>
+
+      <section class="admin-panel single" data-panel="orders">
+        <div class="admin-list" id="adminOrderList"></div>
+      </section>
+
+      <section class="admin-panel single" data-panel="settings">
+        <div class="admin-card" style="max-width:560px">
+          <h4>Brand &amp; credit</h4>
+          <form class="form" id="settingsForm">
+            <label>Developer credit (shown in the footer)<input name="credit" maxlength="80" required></label>
+            <label>Contact email<input name="email" type="email" required></label>
+            <label>Contact Instagram username<input name="instagram" maxlength="30" placeholder="aayrizz.perfumes"></label>
+            <label>Symbol next to the brand name
+              <select name="mark">
+                <option value="">None</option>
+                <option value="™">™ (claim)</option>
+                <option value="®">® (registered only)</option>
+              </select>
+            </label>
+            <p class="fine">The footer credit is attribution, not a registered trademark. Use ® only after the mark is officially registered.</p>
+            <button class="btn btn-gold" type="submit">Save settings</button>
+          </form>
+          <hr style="border:none;border-top:1px solid var(--line);margin:1.6rem 0">
+          <h4>Danger zone</h4>
+          <p class="fine" style="margin-bottom:.8rem">Restore the sample catalogue and delete all local orders, cart items and settings.</p>
+          <button class="btn btn-danger btn-sm" id="resetDemo" type="button">Reset demo data</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Helpers ---------- */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const field = (form, name) => form.elements.namedItem(name);
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = (n) => new Intl.NumberFormat('en-IN', {style:'currency', currency:'INR', maximumFractionDigits:0}).format(Number(n) || 0);
+const uid = (prefix) => prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const safeColor = (v, fallback) => /^#[0-9a-f]{6}$/i.test(String(v || '')) ? v : fallback;
+const safeUrl = (v) => /^(https?:\/\/|\/)/i.test(String(v || '').trim()) ? String(v).trim() : '';
+const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
+const cleanIg = (v) => String(v || '').trim().replace(/^@+/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '');
+const validIg = (v) => v === '' || /^[A-Za-z0-9._]{1,30}$/.test(v);
+const fmtDate = (iso) => { const d = new Date(iso); if (isNaN(d.getTime())) return ''; try { return d.toLocaleString('en-IN', {dateStyle:'medium', timeStyle:'short'}); } catch(e){ return d.toLocaleString(); } };
+
+/* ---------- Storage ---------- */
+const K = {products:'aayrizz.products.v1', sellers:'aayrizz.sellers.v1', cart:'aayrizz.cart.v1', wishlist:'aayrizz.wishlist.v1', orders:'aayrizz.orders.v1', settings:'aayrizz.settings.v1', admin:'aayrizz.admin.v1'};
+const store = {
+  get(key, fallback){ try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch(e){ return fallback; } },
+  set(key, value){ try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch(e){ toast('Browser storage is unavailable or full.', 'error'); return false; } },
+  del(key){ try { localStorage.removeItem(key); } catch(e){} }
+};
+const session = {
+  get(key){ try { return sessionStorage.getItem(key); } catch(e){ return null; } },
+  set(key, value){ try { sessionStorage.setItem(key, value); } catch(e){} },
+  del(key){ try { sessionStorage.removeItem(key); } catch(e){} }
+};
+
+/* ---------- Sample data ---------- */
+const CATEGORIES = ['Woody','Floral','Oriental','Fresh','Gourmand'];
+const DEFAULT_SETTINGS = {credit:'AAYRIZZ PERFUMES', email:'hello@example.com', instagram:'aayrizz.demo', mark:'™'};
+const DEFAULT_SELLERS = [
+  {id:'s1', name:'AAYRIZZ House', email:'hello@example.com', instagram:'aayrizz.demo', location:'India'},
+  {id:'s2', name:'Noir Atelier (Demo)', email:'atelier@example.com', instagram:'noir.atelier.demo', location:'India'},
+  {id:'s3', name:'Maison Aura (Demo)', email:'aura@example.com', instagram:'maison.aura.demo', location:'India'}
+];
+const DEFAULT_PRODUCTS = [
+  {id:'p1', name:'Noir Élan', brand:'AAYRIZZ', price:8990, stock:12, size:'100 ml', concentration:'Eau de Parfum', category:'Woody', notes:'Bergamot, Black Oud, Amber', description:'A smoky, magnetic composition of black oud and warm amber, lifted by a bright opening of bergamot.', sellerId:'s1', image:'', color:'#3b2a12', accent:'#d4af37', featured:true},
+  {id:'p2', name:'Or Lumière', brand:'AAYRIZZ', price:7490, stock:8, size:'100 ml', concentration:'Eau de Parfum', category:'Floral', notes:'Saffron, Jasmine, Vanilla', description:'Golden saffron threads wrapped around night-blooming jasmine and a soft vanilla trail.', sellerId:'s1', image:'', color:'#5a4310', accent:'#f3dc8a', featured:true},
+  {id:'p3', name:'Velours Nuit', brand:'Noir Atelier', price:9990, stock:5, size:'75 ml', concentration:'Extrait de Parfum', category:'Oriental', notes:'Cardamom, Rose, Leather', description:'Velvet darkness: spiced cardamom and Turkish rose resting on a supple leather base.', sellerId:'s2', image:'', color:'#3a0f18', accent:'#d4af37', featured:true},
+  {id:'p4', name:'Santal Doré', brand:'Maison Aura', price:6490, stock:20, size:'100 ml', concentration:'Eau de Parfum', category:'Woody', notes:'Sandalwood, Cedar, White Musk', description:'Creamy sandalwood and dry cedar, polished with a clean white musk finish.', sellerId:'s3', image:'', color:'#4a3418', accent:'#e8c66a', featured:false},
+  {id:'p5', name:'Rose Impériale', brand:'Maison Aura', price:8290, stock:0, size:'50 ml', concentration:'Eau de Parfum', category:'Floral', notes:'Damask Rose, Peony, Patchouli', description:'A regal bouquet of damask rose and peony grounded in earthy patchouli.', sellerId:'s3', image:'', color:'#4a1220', accent:'#f3dc8a', featured:false},
+  {id:'p6', name:'Ambre Souverain', brand:'Noir Atelier', price:10990, stock:6, size:'100 ml', concentration:'Extrait de Parfum', category:'Oriental', notes:'Cinnamon, Labdanum, Tonka', description:'Opulent amber resin warmed with cinnamon and sweetened by roasted tonka bean.', sellerId:'s2', image:'', color:'#5b2e0c', accent:'#d4af37', featured:false},
+  {id:'p7', name:'Néroli Blanc', brand:'AAYRIZZ', price:5990, stock:15, size:'100 ml', concentration:'Eau de Parfum', category:'Fresh', notes:'Neroli, Bergamot, Vetiver', description:'Sun-drenched neroli and crisp bergamot over a clean vetiver base.', sellerId:'s1', image:'', color:'#1d3a33', accent:'#f3dc8a', featured:false},
+  {id:'p8', name:'Vanille Noire', brand:'Noir Atelier', price:8990, stock:9, size:'75 ml', concentration:'Eau de Parfum', category:'Gourmand', notes:'Black Vanilla, Cacao, Benzoin', description:'Dark vanilla bean and bitter cacao softened by warm benzoin resin.', sellerId:'s2', image:'', color:'#2b1a10', accent:'#d4af37', featured:false}
+];
+
+/* ---------- State ---------- */
+const state = {
+  products: store.get(K.products, null) || clone(DEFAULT_PRODUCTS),
+  sellers: store.get(K.sellers, null) || clone(DEFAULT_SELLERS),
+  cart: store.get(K.cart, []),
+  wishlist: store.get(K.wishlist, []),
+  orders: store.get(K.orders, []),
+  settings: Object.assign({}, DEFAULT_SETTINGS, store.get(K.settings, {}) || {}),
+  category: 'All', sort: 'featured', query: '', wishlistOnly: false,
+  isAdmin: session.get('aayrizz.admin.session') === '1'
+};
+if (!Array.isArray(state.products)) state.products = clone(DEFAULT_PRODUCTS);
+if (!Array.isArray(state.sellers)) state.sellers = clone(DEFAULT_SELLERS);
+if (!Array.isArray(state.cart)) state.cart = [];
+if (!Array.isArray(state.wishlist)) state.wishlist = [];
+if (!Array.isArray(state.orders)) state.orders = [];
+store.set(K.products, state.products);
+store.set(K.sellers, state.sellers);
+
+const getProduct = (id) => state.products.find(p => p.id === id);
+const getSeller = (id) => state.sellers.find(s => s.id === id);
+const inStock = () => state.products.filter(p => Number(p.stock) > 0);
+let currentProductId = null;
+let modalQty = 1;
+
+/* ---------- Toast ---------- */
+function toast(message, type){
+  const box = $('#toasts'); if (!box) return;
+  const el = document.createElement('div');
+  el.className = 'toast' + (type === 'error' ? ' error' : '');
+  el.setAttribute('role','status');
+  el.textContent = message;
+  box.appendChild(el);
+  setTimeout(() => el.classList.add('out'), 3400);
+  setTimeout(() => el.remove(), 3900);
+}
+
+/* ---------- Rendering ---------- */
+function bottleArt(p){
+  return '<div class="bottle-art" style="--liquid:' + safeColor(p.color,'#3b2a12') + ';--accent:' + safeColor(p.accent,'#d4af37') + '">' +
+    '<div class="bottle-cap"></div><div class="bottle-neck"></div>' +
+    '<div class="bottle-body"><div class="bottle-label"><strong>AAYRIZZ</strong><span>' + esc(p.name) + '</span></div></div></div>';
+}
+
+function renderSettings(){
+  const s = state.settings;
+  $('#brandMark').textContent = s.mark || '';
+  $('#creditName').textContent = s.credit || 'AAYRIZZ PERFUMES';
+  $('#year').textContent = new Date().getFullYear();
+  const ig = cleanIg(s.instagram);
+  const items = [];
+  if (validEmail(s.email)) items.push('<li><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></li>');
+  if (ig && validIg(ig)) items.push('<li><a href="https://instagram.com/' + esc(ig) + '" target="_blank" rel="noopener noreferrer">@' + esc(ig) + '</a></li>');
+  $('#footerContact').innerHTML = items.join('') || '<li>Add contact details in Admin → Settings</li>';
+}
+
+function renderStats(){
+  $('#statProducts').textContent = inStock().length;
+  $('#statSellers').textContent = state.sellers.length;
+}
+
+function renderCategoryPills(){
+  const cats = ['All'].concat(CATEGORIES);
+  $('#categoryPills').innerHTML = cats.map(c =>
+    '<button type="button" class="pill' + (state.category === c ? ' active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>'
+  ).join('');
+}
+
+function initCategorySelect(){
+  $('#productCategory').innerHTML = CATEGORIES.map(c => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join('');
+}
+
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.4 1 4.6 2.6h2c1.2-1.6 2.6-2.6 4.6-2.6 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+
+function productCard(p){
+  const seller = getSeller(p.sellerId);
+  const wished = state.wishlist.includes(p.id);
+  const img = safeUrl(p.image);
+  return '<article class="card" data-id="' + esc(p.id) + '">' +
+    '<div class="card-media">' + bottleArt(p) +
+    (img ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.remove()">' : '') +
+    (p.featured ? '<span class="badge">Signature</span>' : '') +
+    '<button type="button" class="wish-btn' + (wished ? ' active' : '') + '" data-action="wish" data-id="' + esc(p.id) + '" aria-label="Save to wishlist">' + HEART + '</button>' +
+    '</div>' +
+    '<div class="card-body">' +
+      '<p class="card-house">' + esc(p.brand) + '</p>' +
+      '<h3 class="card-title"><button type="button" class="title-btn" data-action="view" data-id="' + esc(p.id) + '">' + esc(p.name) + '</button></h3>' +
+      '<p class="card-notes">' + esc(p.notes) + '</p>' +
+      '<div class="card-meta"><span>' + esc(p.size) + '</span><span>•</span><span>' + esc(p.concentration || 'Eau de Parfum') + '</span></div>' +
+      '<div class="card-foot"><span class="price">' + money(p.price) + '</span>' +
+      '<button type="button" class="btn btn-gold btn-sm" data-action="add" data-id="' + esc(p.id) + '">Add to bag</button></div>' +
+      '<p class="card-seller">By ' + esc(seller ? seller.name : 'AAYRIZZ') + '</p>' +
+    '</div></article>';
+}
+
+function visibleProducts(){
+  const q = state.query.trim().toLowerCase();
+  const list = inStock().filter(p => {
+    if (state.wishlistOnly && !state.wishlist.includes(p.id)) return false;
+    if (state.category !== 'All' && p.category !== state.category) return false;
+    if (q){
+      const hay = [p.name, p.brand, p.notes, p.category, p.concentration].join(' ').toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  if (state.sort === 'price-asc') list.sort((a,b) => a.price - b.price);
+  else if (state.sort === 'price-desc') list.sort((a,b) => b.price - a.price);
+  else if (state.sort === 'name') list.sort((a,b) => String(a.name).localeCompare(String(b.name)));
+  else list.sort((a,b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+  return list;
+}
+
+function renderProducts(){
+  const list = visibleProducts();
+  $('#productGrid').innerHTML = list.map(productCard).join('');
+  const empty = $('#emptyState');
+  if (!list.length){
+    empty.hidden = false;
+    empty.textContent = state.wishlistOnly ? 'Your wishlist is empty — tap the heart on any fragrance.'
+      : state.query ? 'No fragrances match "' + state.query + '".'
+      : state.category !== 'All' ? 'No ' + state.category.toLowerCase() + ' fragrances in stock right now.'
+      : 'No fragrances are in stock right now.';
+  } else empty.hidden = true;
+  $('#wishlistCount').textContent = state.wishlist.length;
+  $('#wishlistCount').hidden = state.wishlist.length === 0;
+  $('#wishlistBtn').classList.toggle('active', state.wishlistOnly);
+}
+
+function renderSellers(){
+  const grid = $('#sellerGrid');
+  if (!state.sellers.length){ grid.innerHTML = '<p class="empty">No sellers yet — add them from the Admin console.</p>'; return; }
+  grid.innerHTML = state.sellers.map(s => {
+    const count = inStock().filter(p => p.sellerId === s.id).length;
+    const ig = cleanIg(s.instagram);
+    return '<article class="seller-card"><p class="eyebrow">Fragrance house</p><h3>' + esc(s.name) + '</h3>' +
+      (s.location ? '<p class="loc">' + esc(s.location) + '</p>' : '') +
+      '<div class="seller-links">' +
+      (validEmail(s.email) ? '<a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>' : '') +
+      (ig && validIg(ig) ? '<a href="https://instagram.com/' + esc(ig) + '" target="_blank" rel="noopener noreferrer">@' + esc(ig) + '</a>' : '') +
+      '</div><p class="seller-count">' + count + ' fragrance' + (count === 1 ? '' : 's') + ' in stock</p></article>';
+  }).join('');
+}
+
+function sellerBlock(s){
+  const ig = cleanIg(s.instagram);
+  let html = '<div class="pm-seller"><h5>Sold by</h5><strong style="font-family:var(--serif);font-size:1.2rem">' + esc(s.name) + '</strong>';
+  if (s.location) html += '<div class="muted" style="font-size:.78rem">' + esc(s.location) + '</div>';
+  html += '<div class="seller-links" style="margin-top:.8rem">';
+  if (validEmail(s.email)) html += '<a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>';
+  if (ig && validIg(ig)) html += '<a href="https://instagram.com/' + esc(ig) + '" target="_blank" rel="noopener noreferrer">@' + esc(ig) + ' on Instagram</a>';
+  return html + '</div></div>';
+}
+
+/* ---------- Modals ---------- */
+function showModal(sel){ const m = $(sel); if (!m) return; m.classList.add('open'); m.setAttribute('aria-hidden','false'); document.body.classList.add('no-scroll'); }
+function hideModal(sel){
+  const m = $(sel); if (!m) return;
+  m.classList.remove('open'); m.setAttribute('aria-hidden','true');
+  if (!$$('.modal.open').length && !$('#cartDrawer').classList.contains('open')) document.body.classList.remove('no-scroll');
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-close]')){ const m = e.target.closest('.modal'); if (m) hideModal('#' + m.id); return; }
+  if (e.target.classList && e.target.classList.contains('modal') && e.target.classList.contains('open')) hideModal('#' + e.target.id);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const open = $$('.modal.open');
+  if (open.length) hideModal('#' + open[open.length - 1].id);
+  else if ($('#cartDrawer').classList.contains('open')) closeCart();
+});
+
+/* ---------- Product details ---------- */
+function openProduct(id){
+  const p = getProduct(id); if (!p) return;
+  const seller = getSeller(p.sellerId);
+  const img = safeUrl(p.image);
+  currentProductId = id; modalQty = 1;
+  $('#pmMedia').innerHTML = bottleArt(p) + (img ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" onerror="this.remove()">' : '');
+  const notes = String(p.notes || '').split(',').map(s => s.trim()).filter(Boolean);
+  $('#pmBody').innerHTML =
+    '<p class="eyebrow">' + esc(p.brand) + '</p>' +
+    '<h2>' + esc(p.name) + '</h2>' +
+    '<p class="pm-price">' + money(p.price) + '</p>' +
+    '<p class="pm-desc">' + esc(p.description || 'A signature composition from the AAYRIZZ collection.') + '</p>' +
+    '<p class="eyebrow" style="margin-bottom:.4rem">Notes</p>' +
+    '<div class="chips">' + notes.map(n => '<span class="chip">' + esc(n) + '</span>').join('') + '</div>' +
+    '<p class="muted" style="font-size:.82rem;margin-bottom:1.2rem">' + esc(p.size) + ' • ' + esc(p.concentration || 'Eau de Parfum') + ' • ' + esc(p.category) + ' • ' + p.stock + ' in stock</p>' +
+    (seller ? sellerBlock(seller) : '') +
+    '<div class="pm-actions">' +
+      '<div class="qty"><button type="button" id="pmDec" aria-label="Decrease">−</button><span id="pmQty">1</span><button type="button" id="pmInc" aria-label="Increase">+</button></div>' +
+      '<button type="button" class="btn btn-gold" id="pmAdd">Add to bag</button>' +
+    '</div>';
+  showModal('#productModal');
+}
+$('#pmBody').addEventListener('click', (e) => {
+  const p = getProduct(currentProductId); if (!p) return;
+  if (e.target.id === 'pmDec'){ modalQty = Math.max(1, modalQty - 1); $('#pmQty').textContent = modalQty; }
+  else if (e.target.id === 'pmInc'){
+    if (modalQty < p.stock){ modalQty++; $('#pmQty').textContent = modalQty; }
+    else toast('Only ' + p.stock + ' available.', 'error');
+  }
+  else if (e.target.id === 'pmAdd'){ addToCart(currentProductId, modalQty); hideModal('#productModal'); openCart(); }
+});
+
+/* ---------- Wishlist ---------- */
+function toggleWishlist(id){
+  const i = state.wishlist.indexOf(id);
+  if (i > -1){ state.wishlist.splice(i, 1); toast('Removed from your wishlist'); }
+  else { state.wishlist.push(id); toast('Saved to your wishlist'); }
+  store.set(K.wishlist, state.wishlist);
+  renderProducts();
+}
+
+/* ---------- Cart ---------- */
+function addToCart(id, qty){
+  const p = getProduct(id);
+  if (!p || Number(p.stock) <= 0){ toast('This fragrance is out of stock.', 'error'); return; }
+  const item = state.cart.find(i => i.productId === id);
+  const current = item ? item.qty : 0;
+  const add = Math.max(1, parseInt(qty, 10) || 1);
+  if (current + add > p.stock){ toast('Only ' + p.stock + ' available — you already have ' + current + ' in your bag.', 'error'); return; }
+  if (item) item.qty += add; else state.cart.push({productId:id, qty:add});
+  store.set(K.cart, state.cart);
+  renderCart();
+  toast(p.name + ' added to your bag');
+}
+function setCartQty(id, qty){
+  const p = getProduct(id);
+  const item = state.cart.find(i => i.productId === id);
+  if (!item) return;
+  if (qty <= 0 || !p) state.cart = state.cart.filter(i => i.productId !== id);
+  else item.qty = Math.min(qty, p.stock);
+  store.set(K.cart, state.cart);
+  renderCart();
+}
+function renderCart(){
+  state.cart = state.cart.filter(i => { const p = getProduct(i.productId); return p && Number(p.stock) > 0; });
+  let count = 0, subtotal = 0;
+  const html = state.cart.map(i => {
+    const p = getProduct(i.productId);
+    if (i.qty > p.stock) i.qty = p.stock;
+    count += i.qty; subtotal += p.price * i.qty;
+    return '<div class="cart-item">' +
+      '<div class="cart-thumb" style="--liquid:' + safeColor(p.color,'#3b2a12') + '"></div>' +
+      '<div class="cart-info"><h4>' + esc(p.name) + '</h4><p>' + esc(p.size) + ' • ' + money(p.price) + '</p>' +
+      '<div class="qty" style="margin-top:.5rem"><button type="button" data-action="dec" data-id="' + esc(p.id) + '" aria-label="Decrease">−</button><span>' + i.qty + '</span><button type="button" data-action="inc" data-id="' + esc(p.id) + '" aria-label="Increase">+</button></div></div>' +
+      '<div class="cart-right"><strong>' + money(p.price * i.qty) + '</strong><button type="button" class="link-danger" data-action="remove" data-id="' + esc(p.id) + '">Remove</button></div>' +
+      '</div>';
+  }).join('');
+  $('#cartItems').innerHTML = html || '<p class="empty" style="padding:2rem 0">Your bag is empty.<br>Explore the collection to begin.</p>';
+  $('#cartSubtotal').textContent = money(subtotal);
+  $('#cartCount').textContent = count;
+  $('#cartCount').hidden = count === 0;
+  $('#checkoutBtn').disabled = count === 0;
+}
+function openCart(){ $('#cartDrawer').classList.add('open'); $('#cartOverlay').classList.add('open'); document.body.classList.add('no-scroll'); }
+function closeCart(){
+  $('#cartDrawer').classList.remove('open'); $('#cartOverlay').classList.remove('open');
+  if (!$$('.modal.open').length) document.body.classList.remove('no-scroll');
+}
+$('#cartItems').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-action]'); if (!btn) return;
+  const id = btn.dataset.id;
+  const item = state.cart.find(i => i.productId === id); if (!item) return;
+  const a = btn.dataset.action;
+  if (a === 'inc') setCartQty(id, item.qty + 1);
+  else if (a === 'dec') setCartQty(id, item.qty - 1);
+  else if (a === 'remove') setCartQty(id, 0);
+});
+
+/* ---------- Checkout ---------- */
+function openCheckout(){
+  if (!state.cart.length){ toast('Your bag is empty.', 'error'); return; }
+  closeCart();
+  let html = '', total = 0;
+  state.cart.forEach(i => {
+    const p = getProduct(i.productId); if (!p) return;
+    total += p.price * i.qty;
+    html += '<div style="display:flex;justify-content:space-between;gap:1rem;font-size:.88rem;padding:.4rem 0;border-bottom:1px solid var(--line)"><span>' + esc(p.name) + ' × ' + i.qty + '</span><span>' + money(p.price * i.qty) + '</span></div>';
+  });
+  html += '<div class="subtotal" style="margin-top:1rem"><span class="muted">Total</span><strong>' + money(total) + '</strong></div>';
+  $('#checkoutSummary').innerHTML = html;
+  showModal('#checkoutModal');
+}
+$('#checkoutForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const data = Object.fromEntries(new FormData(form).entries());
+  const name = String(data.name || '').trim();
+  const email = String(data.email || '').trim();
+  const phone = String(data.phone || '').replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+  const address = String(data.address || '').trim();
+  const city = String(data.city || '').trim();
+  const pincode = String(data.pincode || '').replace(/\D/g, '');
+  if (!name || !validEmail(email) || phone.length < 10 || !address || !city || pincode.length < 4){
+    toast('Please complete all delivery details correctly.', 'error'); return;
+  }
+  for (const i of state.cart){
+    const p = getProduct(i.productId);
+    if (!p || i.qty > p.stock){ toast('Stock changed for an item in your bag. Please review.', 'error'); renderCart(); return; }
+  }
+  const items = state.cart.map(i => { const p = getProduct(i.productId); return {productId:p.id, name:p.name, size:p.size, price:p.price, qty:i.qty, sellerId:p.sellerId}; });
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  state.cart.forEach(i => { const p = getProduct(i.productId); p.stock = Math.max(0, p.stock - i.qty); });
+  const order = {
+    id: 'AAY-' + Date.now().toString().slice(-6),
+    createdAt: new Date().toISOString(),
+    customer: {name, email, phone, address, city, pincode},
+    payment: String(data.payment || 'Cash on delivery'),
+    items, total, status: 'Pending'
+  };
+  state.orders.unshift(order);
+  state.cart = [];
+  store.set(K.products, state.products); store.set(K.orders, state.orders); store.set(K.cart, state.cart);
+  form.reset();
+  hideModal('#checkoutModal');
+  renderAll();
+  $('#confirmText').textContent = 'Order ' + order.id + ' for ' + money(total) + ' has been saved. This demo does not charge payments or send emails.';
+  showModal('#confirmModal');
+});
+
+/* ---------- Storefront events ---------- */
+$('#productGrid').addEventListener('click', (e) => {
+  const actionEl = e.target.closest('[data-action]');
+  if (actionEl){
+    const id = actionEl.dataset.id, a = actionEl.dataset.action;
+    if (a === 'wish') toggleWishlist(id);
+    else if (a === 'add') addToCart(id, 1);
+    else if (a === 'view') openProduct(id);
+    return;
+  }
+  const card = e.target.closest('.card');
+  if (card) openProduct(card.dataset.id);
+});
+$('#searchInput').addEventListener('input', (e) => { state.query = e.target.value; renderProducts(); });
+$('#sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; renderProducts(); });
+$('#categoryPills').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  state.category = b.dataset.cat; renderCategoryPills(); renderProducts();
+});
+$('#wishlistBtn').addEventListener('click', () => {
+  state.wishlistOnly = !state.wishlistOnly;
+  renderProducts();
+  $('#collection').scrollIntoView({behavior:'smooth'});
+  toast(state.wishlistOnly ? 'Showing your wishlist' : 'Showing the full collection');
+});
+$('#finderBtn').addEventListener('click', () => showModal('#finderModal'));
+$('#finderOptions').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  state.category = b.dataset.cat; state.wishlistOnly = false; state.query = '';
+  $('#searchInput').value = '';
+  hideModal('#finderModal'); renderCategoryPills(); renderProducts();
+  $('#collection').scrollIntoView({behavior:'smooth'});
+});
+$('#cartBtn').addEventListener('click', openCart);
+$('#cartClose').addEventListener('click', closeCart);
+$('#cartOverlay').addEventListener('click', closeCart);
+$('#checkoutBtn').addEventListener('click', openCheckout);
+
+/* ---------- Admin: authentication ---------- */
+async function hashPassword(pw){
+  const text = 'aayrizz::' + pw;
+  if (window.crypto && crypto.subtle && window.TextEncoder){
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    } catch(e){}
+  }
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++){ h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return 'fnv:' + (h >>> 0).toString(16);
+}
+function openAdmin(){
+  if (state.isAdmin){ renderAdmin(); showModal('#adminModal'); return; }
+  const saved = store.get(K.admin, null);
+  const hasPassword = !!(saved && saved.hash);
+  $('#adminLoginTitle').textContent = hasPassword ? 'Admin sign in' : 'Create your admin password';
+  $('#adminLoginHint').textContent = hasPassword ? 'Enter the password you set on this device.' : 'First-time setup: choose a password of at least 6 characters.';
+  $('#adminConfirmWrap').hidden = hasPassword;
+  $('#adminConfirm').required = !hasPassword;
+  $('#adminLoginSubmit').textContent = hasPassword ? 'Sign in' : 'Create password & continue';
+  $('#adminPassword').value = ''; $('#adminConfirm').value = '';
+  showModal('#adminLoginModal');
+}
+$('#adminLoginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const pw = $('#adminPassword').value;
+  const saved = store.get(K.admin, null);
+  if (!(saved && saved.hash)){
+    if (pw.length < 6){ toast('Use at least 6 characters.', 'error'); return; }
+    if (pw !== $('#adminConfirm').value){ toast('Passwords do not match.', 'error'); return; }
+    store.set(K.admin, {hash: await hashPassword(pw)});
+    loginSuccess('Admin password created.');
+    return;
+  }
+  if ((await hashPassword(pw)) !== saved.hash){ toast('Incorrect password.', 'error'); return; }
+  loginSuccess('Welcome back.');
+});
+function loginSuccess(msg){
+  state.isAdmin = true;
+  session.set('aayrizz.admin.session', '1');
+  hideModal('#adminLoginModal');
+  renderAdmin(); showModal('#adminModal');
+  toast(msg);
+}
+$('#adminBtn').addEventListener('click', openAdmin);
+$('#adminLogout').addEventListener('click', () => {
+  state.isAdmin = false; session.del('aayrizz.admin.session');
+  hideModal('#adminModal'); toast('Signed out');
+});
+function resetEverything(){
+  Object.keys(K).forEach(k => store.del(K[k]));
+  session.del('aayrizz.admin.session');
+  location.reload();
+}
+$('#adminReset').addEventListener('click', () => {
+  if (confirm('Reset the demo? This deletes the admin password, catalogue changes, orders and settings stored in this browser.')) resetEverything();
+});
+$('#resetDemo').addEventListener('click', () => {
+  if (confirm('Reset all demo data? This cannot be undone.')) resetEverything();
+});
+
+/* ---------- Admin: rendering ---------- */
+function renderAdmin(){
+  if (!state.isAdmin) return;
+  const sel = $('#productSeller');
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">— No seller —</option>' + state.sellers.map(s => '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>').join('');
+  if (prev) sel.value = prev;
+
+  $('#adminProductList').innerHTML = state.products.length ? state.products.map(p => {
+    const seller = getSeller(p.sellerId);
+    const out = Number(p.stock) <= 0;
+    return '<div class="admin-item">' +
+      '<div class="admin-thumb" style="--liquid:' + safeColor(p.color,'#3b2a12') + '"></div>' +
+      '<div><h5>' + esc(p.name) + (p.featured ? ' <span class="status ok" style="margin-left:.4rem">Featured</span>' : '') + '</h5>' +
+      '<p>' + esc(p.brand) + ' • ' + esc(p.size) + ' • ' + money(p.price) + ' • Stock: ' + p.stock + '</p>' +
+      '<p>Seller: ' + esc(seller ? seller.name : '—') + '</p></div>' +
+      '<div class="admin-item-actions"><span class="status ' + (out ? 'out' : 'ok') + '">' + (out ? 'Out of stock • hidden' : 'Live') + '</span>' +
+      '<button type="button" class="mini" data-action="edit" data-id="' + esc(p.id) + '">Edit</button>' +
+      (out
+        ? '<button type="button" class="mini" data-action="restock" data-id="' + esc(p.id) + '">Restock +10</button>'
+        : '<button type="button" class="mini" data-action="stockout" data-id="' + esc(p.id) + '">Mark out of stock</button>') +
+      '<button type="button" class="mini danger" data-action="delete" data-id="' + esc(p.id) + '">Delete</button></div></div>';
+  }).join('') : '<p class="empty">No perfumes yet. Add your first one.</p>';
+
+  $('#adminSellerList').innerHTML = state.sellers.length ? state.sellers.map(s => {
+    const count = state.products.filter(p => p.sellerId === s.id).length;
+    return '<div class="admin-item"><div class="admin-thumb" style="--liquid:#3b2a12"></div>' +
+      '<div><h5>' + esc(s.name) + '</h5><p>' + esc(s.email) + (s.instagram ? ' • @' + esc(cleanIg(s.instagram)) : '') + (s.location ? ' • ' + esc(s.location) : '') + '</p>' +
+      '<p>' + count + ' perfume' + (count === 1 ? '' : 's') + ' linked</p></div>' +
+      '<div class="admin-item-actions"><button type="button" class="mini" data-action="edit" data-id="' + esc(s.id) + '">Edit</button>' +
+      '<button type="button" class="mini danger" data-action="delete" data-id="' + esc(s.id) + '">Delete</button></div></div>';
+  }).join('') : '<p class="empty">No sellers yet.</p>';
+
+  const statuses = ['Pending','Confirmed','Shipped','Delivered','Cancelled'];
+  $('#adminOrderList').innerHTML = state.orders.length ? state.orders.map(o => {
+    const c = o.customer || {};
+    const items = (o.items || []).map(i => esc(i.name) + ' × ' + i.qty).join(', ');
+    return '<div class="order-card"><div class="order-head"><strong>' + esc(o.id) + '</strong>' +
+      '<span class="muted" style="font-size:.8rem">' + esc(fmtDate(o.createdAt)) + '</span>' +
+      '<select data-order="' + esc(o.id) + '" aria-label="Order status">' +
+      statuses.map(st => '<option value="' + st + '"' + (o.status === st ? ' selected' : '') + '>' + st + '</option>').join('') +
+      '</select></div>' +
+      '<p class="order-items">' + items + '</p>' +
+      '<p class="muted" style="font-size:.82rem">' + esc(c.name) + ' • ' + esc(c.email) + ' • ' + esc(c.phone) + '</p>' +
+      '<p class="muted" style="font-size:.82rem">' + esc(c.address) + ', ' + esc(c.city) + ' — ' + esc(c.pincode) + '</p>' +
+      '<p><strong style="font-family:var(--serif);font-size:1.3rem;color:var(--gold-2)">' + money(o.total) + '</strong> <span class="muted" style="font-size:.8rem">• ' + esc(o.payment) + ' • ' + esc(o.status) + '</span></p></div>';
+  }).join('') : '<p class="empty">No orders yet. Place a test order from the storefront.</p>';
+
+  const f = $('#settingsForm');
+  field(f, 'credit').value = state.settings.credit || '';
+  field(f, 'email').value = state.settings.email || '';
+  field(f, 'instagram').value = state.settings.instagram || '';
+  field(f, 'mark').value = state.settings.mark || '';
+}
+
+/* ---------- Admin: products ---------- */
+function persistProducts(){ store.set(K.products, state.products); renderAll(); }
+function fillProductForm(p){
+  const f = $('#productForm');
+  field(f, 'id').value = p.id;
+  field(f, 'name').value = p.name;
+  field(f, 'brand').value = p.brand;
+  field(f, 'price').value = p.price;
+  field(f, 'stock').value = p.stock;
+  field(f, 'size').value = p.size;
+  field(f, 'concentration').value = p.concentration || '';
+  field(f, 'category').value = CATEGORIES.indexOf(p.category) > -1 ? p.category : CATEGORIES[0];
+  field(f, 'notes').value = p.notes || '';
+  field(f, 'description').value = p.description || '';
+  field(f, 'sellerId').value = p.sellerId || '';
+  field(f, 'image').value = p.image || '';
+  field(f, 'color').value = safeColor(p.color, '#3b2a12');
+  field(f, 'accent').value = safeColor(p.accent, '#d4af37');
+  field(f, 'featured').checked = !!p.featured;
+  $('#productFormTitle').textContent = 'Edit ' + p.name;
+  f.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function resetProductForm(){
+  const f = $('#productForm');
+  f.reset();
+  field(f, 'id').value = '';
+  field(f, 'color').value = '#3b2a12';
+  field(f, 'accent').value = '#d4af37';
+  $('#productFormTitle').textContent = 'Add a perfume';
+}
+$('#productForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!state.isAdmin) return;
+  const f = e.currentTarget;
+  const val = (n) => String(field(f, n).value || '').trim();
+  const name = val('name'), brand = val('brand'), size = val('size');
+  const price = Number(val('price')), stock = Number(val('stock'));
+  if (!name || !brand || !size){ toast('Name, house and size are required.', 'error'); return; }
+  if (!Number.isFinite(price) || price < 0){ toast('Enter a valid price.', 'error'); return; }
+  if (!Number.isInteger(stock) || stock < 0){ toast('Stock must be a whole number of 0 or more.', 'error'); return; }
+  const image = val('image');
+  if (image && !safeUrl(image)){ toast('Image URL must start with http:// or https://', 'error'); return; }
+  const data = {
+    name, brand, price, stock, size,
+    concentration: val('concentration') || 'Eau de Parfum',
+    category: val('category'),
+    notes: val('notes'),
+    description: val('description'),
+    sellerId: val('sellerId'),
+    image: safeUrl(image),
+    color: safeColor(val('color'), '#3b2a12'),
+    accent: safeColor(val('accent'), '#d4af37'),
+    featured: field(f, 'featured').checked
+  };
+  const id = val('id');
+  const existing = id ? getProduct(id) : null;
+  if (existing){ Object.assign(existing, data); toast('Perfume updated.'); }
+  else { state.products.unshift(Object.assign({id: uid('p')}, data)); toast('Perfume added to the collection.'); }
+  resetProductForm();
+  persistProducts();
+});
+$('#productFormReset').addEventListener('click', resetProductForm);
+$('#adminProductList').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn || !state.isAdmin) return;
+  const p = getProduct(btn.dataset.id); if (!p) return;
+  const a = btn.dataset.action;
+  if (a === 'edit') fillProductForm(p);
+  else if (a === 'stockout'){ p.stock = 0; persistProducts(); toast(p.name + ' is now hidden from customers.'); }
+  else if (a === 'restock'){ p.stock = Number(p.stock) + 10; persistProducts(); toast(p.name + ' restocked.'); }
+  else if (a === 'delete'){
+    if (!confirm('Delete "' + p.name + '" permanently? Past orders keep their record.')) return;
+    state.products = state.products.filter(x => x.id !== p.id);
+    state.cart = state.cart.filter(i => i.productId !== p.id);
+    state.wishlist = state.wishlist.filter(id => id !== p.id);
+    store.set(K.cart, state.cart); store.set(K.wishlist, state.wishlist);
+    persistProducts(); toast('Perfume deleted.');
+  }
+});
+
+/* ---------- Admin: sellers ---------- */
+function resetSellerForm(){
+  const f = $('#sellerForm');
+  f.reset();
+  field(f, 'id').value = '';
+  $('#sellerFormTitle').textContent = 'Add a seller';
+}
+$('#sellerForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!state.isAdmin) return;
+  const f = e.currentTarget;
+  const val = (n) => String(field(f, n).value || '').trim();
+  const name = val('name'), email = val('email');
+  const instagram = cleanIg(val('instagram')), location = val('location');
+  if (!name){ toast('Seller name is required.', 'error'); return; }
+  if (!validEmail(email)){ toast('Enter a valid seller email.', 'error'); return; }
+  if (!validIg(instagram)){ toast('Instagram username can only contain letters, numbers, dots and underscores.', 'error'); return; }
+  const id = val('id');
+  const existing = id ? getSeller(id) : null;
+  if (existing){ Object.assign(existing, {name, email, instagram, location}); toast('Seller updated.'); }
+  else { state.sellers.push({id: uid('s'), name, email, instagram, location}); toast('Seller added.'); }
+  resetSellerForm();
+  store.set(K.sellers, state.sellers);
+  renderAll();
+});
+$('#sellerFormReset').addEventListener('click', resetSellerForm);
+$('#adminSellerList').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn || !state.isAdmin) return;
+  const s = getSeller(btn.dataset.id); if (!s) return;
+  if (btn.dataset.action === 'edit'){
+    const f = $('#sellerForm');
+    field(f, 'id').value = s.id;
+    field(f, 'name').value = s.name;
+    field(f, 'email').value = s.email;
+    field(f, 'instagram').value = s.instagram || '';
+    field(f, 'location').value = s.location || '';
+    $('#sellerFormTitle').textContent = 'Edit ' + s.name;
+    f.scrollIntoView({behavior:'smooth', block:'start'});
+  } else if (btn.dataset.action === 'delete'){
+    if (state.products.some(p => p.sellerId === s.id)){ toast('Reassign or delete this seller\'s perfumes first.', 'error'); return; }
+    if (!confirm('Delete seller "' + s.name + '"?')) return;
+    state.sellers = state.sellers.filter(x => x.id !== s.id);
+    store.set(K.sellers, state.sellers);
+    renderAll(); toast('Seller deleted.');
+  }
+});
+
+/* ---------- Admin: orders, settings, tabs ---------- */
+$('#adminOrderList').addEventListener('change', (e) => {
+  const id = e.target.dataset ? e.target.dataset.order : null;
+  if (!id || !state.isAdmin) return;
+  const o = state.orders.find(x => x.id === id); if (!o) return;
+  o.status = e.target.value;
+  store.set(K.orders, state.orders);
+  toast('Order ' + o.id + ' marked ' + o.status + '.');
+  renderAdmin();
+});
+$('#settingsForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!state.isAdmin) return;
+  const f = e.currentTarget;
+  const val = (n) => String(field(f, n).value || '').trim();
+  const email = val('email'), instagram = cleanIg(val('instagram'));
+  if (!validEmail(email)){ toast('Enter a valid contact email.', 'error'); return; }
+  if (!validIg(instagram)){ toast('Invalid Instagram username.', 'error'); return; }
+  state.settings = Object.assign({}, state.settings, {credit: val('credit') || 'AAYRIZZ PERFUMES', email, instagram, mark: val('mark')});
+  store.set(K.settings, state.settings);
+  renderSettings(); toast('Settings saved.');
+});
+$('#adminTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-tab]'); if (!btn) return;
+  $$('#adminTabs [data-tab]').forEach(b => b.classList.toggle('active', b === btn));
+  $$('#adminModal [data-panel]').forEach(p => p.classList.toggle('active', p.dataset.panel === btn.dataset.tab));
+});
+
+/* ---------- 3D hero bottle ---------- */
+function initHero3D(){
+  const stage = $('#stage'), wrap = $('#heroStage');
+  if (!stage) return;
+  $('#fallbackBottle').innerHTML = bottleArt({name:'AAYRIZZ', color:'#3b2a12', accent:'#d4af37'});
+  const useFallback = () => wrap.classList.add('fallback');
+  if (!window.THREE){ useFallback(); return; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+  catch(err){ useFallback(); return; }
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  camera.position.set(0, 0.35, 8.2);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const keyLight = new THREE.DirectionalLight(0xfff0cc, 2.4); keyLight.position.set(4, 5, 6); scene.add(keyLight);
+  const fillLight = new THREE.DirectionalLight(0xffffff, 0.6); fillLight.position.set(-5, 2, 3); scene.add(fillLight);
+  const rimLight = new THREE.PointLight(0xd4af37, 2.6, 30); rimLight.position.set(-3.5, 2.5, -3); scene.add(rimLight);
+
+  try {
+    const envCanvas = document.createElement('canvas'); envCanvas.width = 256; envCanvas.height = 128;
+    const g = envCanvas.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, 0, 128);
+    grad.addColorStop(0, '#fff6dd'); grad.addColorStop(0.35, '#6b5316'); grad.addColorStop(0.6, '#141008'); grad.addColorStop(1, '#000000');
+    g.fillStyle = grad; g.fillRect(0, 0, 256, 128);
+    g.fillStyle = '#ffffff'; g.fillRect(40, 18, 60, 10); g.fillRect(170, 30, 40, 8);
+    const envTex = new THREE.CanvasTexture(envCanvas);
+    envTex.mapping = THREE.EquirectangularReflectionMapping;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromEquirectangular(envTex).texture;
+    pmrem.dispose(); envTex.dispose();
+  } catch(err){ /* reflections are optional */ }
+
+  const bottle = new THREE.Group();
+  const gold = new THREE.MeshStandardMaterial({color:0xd4af37, metalness:1, roughness:0.22});
+  const glass = new THREE.MeshPhysicalMaterial({color:0x1a1208, metalness:0.6, roughness:0.12, clearcoat:1, clearcoatRoughness:0.05});
+
+  const shape = new THREE.Shape();
+  const w = 2.0, h = 2.5, r = 0.28, x = -w / 2, y = -h / 2;
+  shape.moveTo(x + r, y);
+  shape.lineTo(x + w - r, y);
+  shape.quadraticCurveTo(x + w, y, x + w, y + r);
+  shape.lineTo(x + w, y + h - r);
+  shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  shape.lineTo(x + r, y + h);
+  shape.quadraticCurveTo(x, y + h, x, y + h - r);
+  shape.lineTo(x, y + r);
+  shape.quadraticCurveTo(x, y, x + r, y);
+  const bodyGeo = new THREE.ExtrudeGeometry(shape, {depth:0.9, bevelEnabled:true, bevelThickness:0.1, bevelSize:0.1, bevelSegments:5, curveSegments:18});
+  bodyGeo.center();
+  bottle.add(new THREE.Mesh(bodyGeo, glass));
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.3, 32), gold); neck.position.y = 1.5; bottle.add(neck);
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.14, 32), gold); collar.position.y = 1.68; bottle.add(collar);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.85, 48), gold); cap.position.y = 2.175; bottle.add(cap);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.1, 1.3), gold); base.position.y = -1.4; bottle.add(base);
+
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, 512, 256);
+  ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 6; ctx.strokeRect(14, 14, 484, 228);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#f3dc8a'; ctx.font = '600 58px Georgia, serif'; ctx.fillText('AAYRIZZ', 256, 120);
+  ctx.fillStyle = '#cfc6b4'; ctx.font = '400 24px Georgia, serif'; ctx.fillText('EAU DE PARFUM', 256, 172);
+  const tex = new THREE.CanvasTexture(cv);
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.75), new THREE.MeshBasicMaterial({map:tex}));
+  label.position.set(0, 0, 0.56);
+  bottle.add(label);
+  scene.add(bottle);
+
+  const count = 140, pos = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++){
+    pos[i * 3] = (Math.random() - 0.5) * 14;
+    pos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+    pos[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const points = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0xd4af37, size:0.05, transparent:true, opacity:0.75}));
+  scene.add(points);
+
+  let dragging = false, lastX = 0, lastY = 0;
+  let rotY = -0.5, rotX = 0.05, targetY = rotY, targetX = rotX, tiltX = 0, tiltY = 0;
+  stage.addEventListener('pointerdown', (e) => {
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    stage.classList.add('dragging');
+    try { stage.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  stage.addEventListener('pointermove', (e) => {
+    const rect = stage.getBoundingClientRect();
+    if (dragging){
+      targetY += (e.clientX - lastX) * 0.01;
+      targetX += (e.clientY - lastY) * 0.006;
+      targetX = Math.max(-0.5, Math.min(0.5, targetX));
+      lastX = e.clientX; lastY = e.clientY;
+    } else {
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      tiltY = nx * 0.2; tiltX = -ny * 0.12;
+    }
+  });
+  const endDrag = () => { dragging = false; stage.classList.remove('dragging'); };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('pointerleave', () => { tiltX = 0; tiltY = 0; });
+
+  function resize(){
+    const cw = stage.clientWidth || 300, ch = stage.clientHeight || 300;
+    renderer.setSize(cw, ch, false);
+    camera.aspect = cw / ch;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+  else window.addEventListener('resize', resize);
+
+  const clock = new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    if (!dragging && !reduceMotion) targetY += 0.004;
+    rotY += (targetY - rotY) * 0.08;
+    rotX += (targetX - rotX) * 0.08;
+    bottle.rotation.y = rotY + tiltY;
+    bottle.rotation.x = rotX + tiltX;
+    bottle.position.y = -0.55 + (reduceMotion ? 0 : Math.sin(t * 1.2) * 0.08);
+    points.rotation.y = t * 0.03;
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+/* ---------- Start ---------- */
+function renderAll(){
+  renderSettings(); renderStats(); renderCategoryPills();
+  renderProducts(); renderSellers(); renderCart(); renderAdmin();
+}
+initCategorySelect();
+renderAll();
+initHero3D();
+})();
+</script>
+</body>
+</html>
